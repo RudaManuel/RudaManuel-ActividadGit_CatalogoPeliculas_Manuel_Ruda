@@ -23,10 +23,15 @@ function renderMovies() {
         <strong>${m.title}</strong>
         <span class="badge">${m.year}</span>
       </div>
-      <div class="actions">
-        <!-- En ramas se añadirán botones por película -->
-      </div>
     `;
+
+    li.addEventListener("click", () => {
+      document
+        .querySelectorAll(".item")
+        .forEach(el => el.classList.remove("selected"));
+
+      li.classList.add("selected");
+    });
 
     movieList.appendChild(li);
   }
@@ -47,10 +52,8 @@ function addMovie() {
   renderMovies();
 }
 
-// Solo funciona añadir al inicio
 addBtn.addEventListener("click", addMovie);
 
-// Estos eventos se completarán en ramas
 deleteBtn.addEventListener("click", () => {
   const selected = movieList.querySelector(".selected");
 
@@ -64,6 +67,25 @@ deleteBtn.addEventListener("click", () => {
   renderMovies();
 });
 
-editBtn.addEventListener("click", () => alert("Se implementa en rama editar"));
+editBtn.addEventListener("click", () => {
+  const selected = movieList.querySelector(".selected");
+
+  if (!selected) {
+    alert("Selecciona una película para editar");
+    return;
+  }
+
+  const id = Number(selected.dataset.id);
+  const movie = movies.find(m => m.id === id);
+
+  const newTitle = prompt("Nuevo título:", movie.title);
+  const newYear = prompt("Nuevo año:", movie.year);
+
+  if (newTitle !== null && newYear !== null) {
+    movie.title = newTitle.trim();
+    movie.year = Number(newYear);
+    renderMovies();
+  }
+});
 
 renderMovies();
