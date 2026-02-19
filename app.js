@@ -51,7 +51,39 @@ function addMovie() {
 addBtn.addEventListener("click", addMovie);
 
 // Estos eventos se completarán en ramas
-deleteBtn.addEventListener("click", () => alert("Se implementa en rama eliminar"));
-editBtn.addEventListener("click", () => alert("Se implementa en rama editar"));
+deleteBtn.addEventListener("click", () => {
+  const selected = movieList.querySelector(".selected");
+
+  if (!selected) {
+    alert("Selecciona una película para eliminar");
+    return;
+  }
+
+  const id = Number(selected.dataset.id);
+  movies = movies.filter(m => m.id !== id);
+  renderMovies();
+});
+
+editBtn.addEventListener("click", () => {
+  const selected = movieList.querySelector(".selected");
+
+  if (!selected) {
+    alert("Selecciona una película para editar");
+    return;
+  }
+
+  const id = Number(selected.dataset.id);
+  const movie = movies.find(m => m.id === id);
+
+  const newTitle = prompt("Nuevo título:", movie.title);
+  const newYear = prompt("Nuevo año:", movie.year);
+
+  if (newTitle !== null && newYear !== null) {
+    movie.title = newTitle;
+    movie.year = newYear;
+    renderMovies();
+  }
+});
+
 
 renderMovies();
