@@ -51,7 +51,19 @@ function addMovie() {
 addBtn.addEventListener("click", addMovie);
 
 // Estos eventos se completarán en ramas
-deleteBtn.addEventListener("click", () => alert("Se implementa en rama eliminar"));
+deleteBtn.addEventListener("click", () => {
+  const selected = movieList.querySelector(".selected");
+
+  if (!selected) {
+    alert("Selecciona una película para eliminar");
+    return;
+  }
+
+  const id = Number(selected.dataset.id);
+  movies = movies.filter(m => m.id !== id);
+  renderMovies();
+});
+
 editBtn.addEventListener("click", () => alert("Se implementa en rama editar"));
 
 renderMovies();
